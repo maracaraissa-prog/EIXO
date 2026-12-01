@@ -1,0 +1,103 @@
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: var(--s-2);
+  z-index: 100;
+  background: var(--ivory);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-float);
+}
+
+.skip:focus {
+  left: var(--s-2);
+}
+
+.topbar {
+  display: none;
+}
+
+.main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.content {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s-12) var(--s-10) var(--s-16);
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: calc(var(--topbar-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) var(--s-2) 0;
+    background: rgba(247, 243, 236, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menuButton {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--coffee);
+    border-radius: var(--radius-sm);
+  }
+
+  .topWordmark {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    color: var(--coffee);
+  }
+
+  .topSpacer {
+    width: 44px;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .content {
+    padding: var(--s-8) var(--s-4) var(--s-16);
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(47, 41, 38, 0.28);
+    animation: fade 200ms var(--ease);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

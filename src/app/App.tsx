@@ -1,0 +1,41 @@
+import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { Layout } from './Layout';
+import { GlobalErrors } from './GlobalErrors';
+import { SECTIONS } from './sections';
+import { FeedbackProvider, EmptyState, Button } from '../components/ui';
+import { OverviewPage } from '../modules/overview/OverviewPage';
+import { ModuleUpcoming } from '../modules/shared/ModuleUpcoming';
+import { SettingsPage } from '../modules/settings/SettingsPage';
+import { StyleGuidePage } from '../modules/settings/StyleGuidePage';
+
+function NotFound() {
+  const navigate = useNavigate();
+  return (
+    <EmptyState
+      title="Página não encontrada"
+      text="Este endereço não existe no EIXO."
+      action={<Button onClick={() => navigate('/')}>Voltar à visão geral</Button>}
+    />
+  );
+}
+
+export function App() {
+  return (
+    <FeedbackProvider>
+      <GlobalErrors />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<OverviewPage />} />
+            {SECTIONS.filter((s) => s.id !== 'overview').map((s) => (
+              <Route key={s.id} path={s.path} element={<ModuleUpcoming id={s.id} />} />
+            ))}
+            <Route path="/configuracoes" element={<SettingsPage />} />
+            <Route path="/estilo" element={<StyleGuidePage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </FeedbackProvider>
+  );
+}

@@ -1,0 +1,77 @@
+/*
+ * EIXO — design tokens
+ * Toda cor, fonte e medida do app nasce aqui. Para ajustar a identidade,
+ * altere estes valores: o restante da interface acompanha.
+ */
+:root {
+  /* Papéis e fundos — off-white e marfim predominam */
+  --paper: #f7f3ec;          /* fundo geral */
+  --ivory: #fcfaf5;          /* superfícies (cartões) */
+  --linen: #f1ebe1;          /* superfície rebaixada / menu */
+  --sand: #e8dece;           /* bege-areia: linhas fortes, trilhos */
+  --champagne: #d8c6a5;      /* detalhes dourados discretos */
+  --line: #e4dbcd;           /* divisórias finas */
+
+  /* Rosas — usados com parcimônia, só em detalhes */
+  --rose: #b98a86;           /* rosa antigo */
+  --rose-deep: #9a5f5d;      /* rosé queimado: ênfase, ativo */
+  --rose-mist: #f1e3df;      /* fundo de destaque muito suave */
+
+  /* Textos — café e grafite */
+  --ink: #2f2926;            /* grafite: texto principal */
+  --coffee: #5b4338;         /* marrom café: títulos */
+  --muted: #8b7d72;          /* texto secundário */
+  --faint: #b3a79c;          /* rótulos discretos, placeholders */
+
+  /* Estados (tons dessaturados, coerentes com a paleta) */
+  --ok: #6f8065;
+  --ok-mist: #e6eadf;
+  --warn: #a7834b;
+  --warn-mist: #f3eadb;
+  --danger: #9a4f4a;
+  --danger-mist: #f3e1dd;
+
+  /* Tipografia */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --display-sm: 1.5rem;
+  --display-md: 2rem;
+  --display-lg: 2.75rem;
+  --display-xl: 3.5rem;
+
+  --tracking-label: 0.14em;
+
+  /* Espaçamento (escala de 4px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Forma */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgba(60, 40, 30, 0.04), 0 4px 16px rgba(60, 40, 30, 0.04);
+  --shadow-float: 0 2px 6px rgba(60, 40, 30, 0.06), 0 18px 48px rgba(60, 40, 30, 0.12);
+
+  /* Layout */
+  --sidebar-w: 256px;
+  --content-max: 1120px;
+  --topbar-h: 56px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}

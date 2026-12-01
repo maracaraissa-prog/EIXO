@@ -1,0 +1,162 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  background: var(--linen);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-8) var(--s-5) var(--s-5);
+  z-index: 30;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sand) transparent;
+}
+
+.brand {
+  padding: 0 var(--s-3) var(--s-6);
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--coffee);
+  line-height: 1;
+}
+
+.motto {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--rose-deep);
+}
+
+.nav {
+  flex: 1;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: 9px var(--s-3);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  position: relative;
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--faint);
+  min-width: 1.4em;
+  font-variant-numeric: lining-nums;
+  transition: color var(--dur) var(--ease);
+}
+
+.label {
+  font-size: var(--text-base);
+  letter-spacing: 0.005em;
+}
+
+.active {
+  background: var(--ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rose-deep);
+}
+
+.active .num {
+  color: var(--rose-deep);
+}
+
+.active .label {
+  font-weight: 500;
+  color: var(--coffee);
+}
+
+.footer {
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.footLink {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 8px var(--s-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  position: relative;
+}
+
+.footLink:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.localNote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: 0 var(--s-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.localNote svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Celular e tablet: o menu vira uma gaveta */
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 260ms var(--ease);
+    box-shadow: none;
+    width: min(300px, 86vw);
+    padding-top: var(--s-6);
+  }
+
+  .open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-float);
+  }
+}

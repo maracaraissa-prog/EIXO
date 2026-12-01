@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-8);
+  background: var(--warn-mist);
+  border: 1px solid #eadcc4;
+  border-radius: var(--radius);
+}
+
+.icon {
+  color: var(--warn);
+  flex-shrink: 0;
+}
+
+.text {
+  flex: 1;
+  min-width: 200px;
+  font-size: var(--text-sm);
+  color: var(--coffee);
+}
+
+.sub {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-1);
+}
