@@ -16,6 +16,7 @@ import type { BodyRecord, CalorieGoal, Food, MealEntry, Workout } from '../modul
 import type { Achievement, Commitment, LifeGoal, MonthPlan, Reflection, Season } from '../modules/mind/types';
 import type { JournalPost } from '../modules/journal/types';
 import type { Album } from '../modules/memories/types';
+import type { Gratitude, Intention, Novena, Practice, Prayer, ReligiousDate, SpiritualEntry } from '../modules/spirituality/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -60,6 +61,14 @@ export class EixoDB extends Dexie {
 
   journalPosts!: EntityTable<JournalPost, 'id'>;
   albums!: EntityTable<Album, 'id'>;
+
+  prayers!: EntityTable<Prayer, 'id'>;
+  novenas!: EntityTable<Novena, 'id'>;
+  practices!: EntityTable<Practice, 'id'>;
+  intentions!: EntityTable<Intention, 'id'>;
+  gratitude!: EntityTable<Gratitude, 'id'>;
+  spiritualJournal!: EntityTable<SpiritualEntry, 'id'>;
+  religiousDates!: EntityTable<ReligiousDate, 'id'>;
 
   constructor(name = 'eixo') {
     super(name);
@@ -108,11 +117,22 @@ export class EixoDB extends Dexie {
       journalPosts: 'id, date, createdAt, category, *tags',
       albums: 'id, date',
     });
+
+    // Versão 6 — Espiritualidade
+    this.version(6).stores({
+      prayers: 'id, title',
+      novenas: 'id, status, startDate',
+      practices: 'id, date, kind',
+      intentions: 'id, status',
+      gratitude: 'id, date',
+      spiritualJournal: 'id, date',
+      religiousDates: 'id, date',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -150,6 +170,13 @@ export const TABLE_LABELS: Record<string, string> = {
   reflections: 'Mente & Vida · reflexões',
   journalPosts: 'Diário · publicações',
   albums: 'Memórias · álbuns',
+  prayers: 'Espiritualidade · orações',
+  novenas: 'Espiritualidade · novenas',
+  practices: 'Espiritualidade · terços e práticas',
+  intentions: 'Espiritualidade · intenções',
+  gratitude: 'Espiritualidade · agradecimentos',
+  spiritualJournal: 'Espiritualidade · diário espiritual',
+  religiousDates: 'Espiritualidade · datas religiosas',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;
