@@ -131,6 +131,38 @@ export async function savePhoto({ file, ownerType, ownerId, caption, takenAt }: 
   return row;
 }
 
+/**
+ * Guarda várias fotos em sequência (uma de cada vez, para não pesar no
+ * celular), informando o progresso. Fotos com problema não impedem as outras.
+ */
+export async function savePhotos(
+  files: File[],
+  owner: { ownerType: string; ownerId: string; takenAt?: string },
+  onProgress?: (done: number, total: number) => void,
+): Promise<{ saved: PhotoRow[]; failed: string[] }> {
+  const saved: PhotoRow[] = [];
+  const failed: string[] = [];
+  for (let i = 0; i < files.length; i++) {
+    onProgress?.(i, files.length);
+    try {
+      saved.push(await savePhoto({ file: files[i], ...owner }));
+    } catch (err) {
+      failed.push(err instanceof PhotoError ? err.message : `Falha ao guardar "${files[i].name}".`);
+      // Sem espaço: não adianta tentar as próximas.
+      if (err instanceof PhotoError && /espaço/i.test(err.message)) {
+        for (let j = i + 1; j < files.length; j++) failed.push(`"${files[j].name}" não foi guardada (sem espaço).`);
+        break;
+      }
+    }
+  }
+  onProgress?.(files.length, files.length);
+  return { saved, failed };
+}
+
+export async function updatePhoto(id: string, patch: Partial<Pick<PhotoRow, 'caption' | 'takenAt'>>) {
+  await db.photos.update(id, patch);
+}
+
 export async function deletePhotos(ids: string[]): Promise<void> {
   await db.photos.bulkDelete(ids);
 }

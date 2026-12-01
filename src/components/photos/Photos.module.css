@@ -22,6 +22,82 @@
   background: var(--sand);
 }
 
+/* Seletor */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.pickerItem {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.pickerRemove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  background: rgba(252, 250, 245, 0.9);
+}
+
+/* Visualizador */
+.lbImage {
+  aspect-ratio: auto;
+  background: var(--linen);
+  max-height: 62vh;
+  display: flex;
+  justify-content: center;
+}
+
+.lbImage img {
+  object-fit: contain;
+  max-height: 62vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.lbMeta {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--s-3);
+}
+
+.lbCaption {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--coffee);
+}
+
+.lbInfo {
+  font-size: var(--text-xs);
+  color: var(--faint);
+}
+
+.lbSpacer {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .lbMeta {
+    grid-template-columns: 1fr;
+  }
+}
+
 button.thumb {
   cursor: zoom-in;
 }

@@ -7,6 +7,8 @@ import { OverviewPage } from '../modules/overview/OverviewPage';
 import { FinancePage } from '../modules/finance/FinancePage';
 import { HealthPage } from '../modules/health/HealthPage';
 import { MindPage } from '../modules/mind/MindPage';
+import { JournalPage } from '../modules/journal/JournalPage';
+import { MemoriesPage } from '../modules/memories/MemoriesPage';
 import { ModuleUpcoming } from '../modules/shared/ModuleUpcoming';
 import { SettingsPage } from '../modules/settings/SettingsPage';
 import { StyleGuidePage } from '../modules/settings/StyleGuidePage';
@@ -33,7 +35,9 @@ export function App() {
             <Route path="/financas" element={<FinancePage />} />
             <Route path="/saude" element={<HealthPage />} />
             <Route path="/mente" element={<MindPage />} />
-            {SECTIONS.filter((s) => !['overview', 'finance', 'health', 'mind'].includes(s.id)).map((s) => (
+            <Route path="/diario" element={<JournalPage />} />
+            <Route path="/memorias" element={<MemoriesPage />} />
+            {SECTIONS.filter((s) => !['overview', 'finance', 'health', 'mind', 'journal', 'memories'].includes(s.id)).map((s) => (
               <Route key={s.id} path={s.path} element={<ModuleUpcoming id={s.id} />} />
             ))}
             <Route path="/configuracoes" element={<SettingsPage />} />

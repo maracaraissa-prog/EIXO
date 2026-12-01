@@ -14,6 +14,8 @@ import type {
 } from '../modules/finance/types';
 import type { BodyRecord, CalorieGoal, Food, MealEntry, Workout } from '../modules/health/types';
 import type { Achievement, Commitment, LifeGoal, MonthPlan, Reflection, Season } from '../modules/mind/types';
+import type { JournalPost } from '../modules/journal/types';
+import type { Album } from '../modules/memories/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -56,6 +58,9 @@ export class EixoDB extends Dexie {
   achievements!: EntityTable<Achievement, 'id'>;
   reflections!: EntityTable<Reflection, 'id'>;
 
+  journalPosts!: EntityTable<JournalPost, 'id'>;
+  albums!: EntityTable<Album, 'id'>;
+
   constructor(name = 'eixo') {
     super(name);
 
@@ -97,11 +102,17 @@ export class EixoDB extends Dexie {
       achievements: 'id, date, seasonId',
       reflections: 'id, date, kind, seasonId',
     });
+
+    // Versão 5 — Diário e Memórias
+    this.version(5).stores({
+      journalPosts: 'id, date, createdAt, category, *tags',
+      albums: 'id, date',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -137,6 +148,8 @@ export const TABLE_LABELS: Record<string, string> = {
   commitments: 'Mente & Vida · compromissos',
   achievements: 'Mente & Vida · conquistas',
   reflections: 'Mente & Vida · reflexões',
+  journalPosts: 'Diário · publicações',
+  albums: 'Memórias · álbuns',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

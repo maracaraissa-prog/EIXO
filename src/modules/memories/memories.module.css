@@ -1,0 +1,299 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.viewBar {
+  margin-bottom: var(--s-6);
+}
+
+.storage {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: var(--s-4);
+}
+
+.storageLow {
+  color: var(--warn);
+}
+
+.monthTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--rose-deep);
+  margin-bottom: var(--s-4);
+}
+
+.monthTitle::first-letter {
+  text-transform: uppercase;
+}
+
+/* Álbuns */
+.albumGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--s-6) var(--s-5);
+}
+
+.albumCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+
+.cover {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--linen);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.cover > * {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.albumCard:hover .cover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.noCover {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--faint);
+}
+
+.albumTitle {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--coffee);
+  line-height: 1.2;
+}
+
+.albumMeta {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* Mosaico */
+.masonry {
+  columns: 4 200px;
+  column-gap: var(--s-2);
+}
+
+.masonryWrap {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: var(--s-2);
+}
+
+.masonryItem {
+  aspect-ratio: auto;
+  break-inside: avoid;
+  margin-bottom: var(--s-2);
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+.masonryWrap .masonryItem {
+  margin-bottom: 0;
+}
+
+.masonryItem img {
+  height: auto;
+}
+
+.coverBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 250, 245, 0.92);
+  font-size: var(--text-xs);
+  color: var(--rose-deep);
+  pointer-events: none;
+}
+
+.caption {
+  display: block;
+  padding: 6px 2px 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--coffee);
+}
+
+/* Linha do tempo */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+}
+
+.yearTitle {
+  font-size: var(--display-lg);
+  color: var(--champagne);
+  font-style: italic;
+  margin-bottom: var(--s-4);
+}
+
+.tlMonth {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+.tlMonthTitle {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--rose-deep);
+}
+
+.tlMonthTitle::first-letter {
+  text-transform: uppercase;
+}
+
+.tlList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.tlItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+
+.tlItem:hover .albumTitle {
+  color: var(--rose-deep);
+}
+
+.tlText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tlStrip {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tlStrip > * {
+  width: 52px;
+  aspect-ratio: 1;
+}
+
+/* Detalhe do álbum */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  align-self: flex-start;
+}
+
+.back:hover {
+  color: var(--rose-deep);
+}
+
+.albumHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  margin-top: calc(var(--s-4) * -1);
+}
+
+.albumHead > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: 60ch;
+}
+
+.albumName {
+  font-size: var(--display-lg);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.albumDesc {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.albumActions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .masonry {
+    columns: 2;
+  }
+
+  .tlMonth {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+
+  .tlStrip > * {
+    width: 40px;
+  }
+
+  .albumName {
+    font-size: 2.2rem;
+  }
+}
