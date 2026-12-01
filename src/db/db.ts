@@ -13,6 +13,7 @@ import type {
   FinTransaction,
 } from '../modules/finance/types';
 import type { BodyRecord, CalorieGoal, Food, MealEntry, Workout } from '../modules/health/types';
+import type { Achievement, Commitment, LifeGoal, MonthPlan, Reflection, Season } from '../modules/mind/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -48,6 +49,13 @@ export class EixoDB extends Dexie {
   healthWorkouts!: EntityTable<Workout, 'id'>;
   healthBody!: EntityTable<BodyRecord, 'id'>;
 
+  seasons!: EntityTable<Season, 'id'>;
+  lifeGoals!: EntityTable<LifeGoal, 'id'>;
+  monthPlans!: EntityTable<MonthPlan, 'id'>;
+  commitments!: EntityTable<Commitment, 'id'>;
+  achievements!: EntityTable<Achievement, 'id'>;
+  reflections!: EntityTable<Reflection, 'id'>;
+
   constructor(name = 'eixo') {
     super(name);
 
@@ -79,11 +87,21 @@ export class EixoDB extends Dexie {
       healthWorkouts: 'id, date, type',
       healthBody: 'id, date',
     });
+
+    // Versão 4 — Mente & Vida
+    this.version(4).stores({
+      seasons: 'id, status, startDate',
+      lifeGoals: 'id, horizon, status, seasonId',
+      monthPlans: 'id',
+      commitments: 'id, date',
+      achievements: 'id, date, seasonId',
+      reflections: 'id, date, kind, seasonId',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -113,6 +131,12 @@ export const TABLE_LABELS: Record<string, string> = {
   healthGoals: 'Saúde · metas de calorias',
   healthWorkouts: 'Saúde · treinos',
   healthBody: 'Saúde · evolução corporal',
+  seasons: 'Mente & Vida · temporadas',
+  lifeGoals: 'Mente & Vida · objetivos',
+  monthPlans: 'Mente & Vida · planejamentos mensais',
+  commitments: 'Mente & Vida · compromissos',
+  achievements: 'Mente & Vida · conquistas',
+  reflections: 'Mente & Vida · reflexões',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

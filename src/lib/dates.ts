@@ -79,6 +79,13 @@ export function dayDiff(a: DateKey, b: DateKey): number {
   return Math.round((A - B) / 86_400_000);
 }
 
+/** Soma dias a uma data: addDays("2026-12-31", 1) = "2027-01-01" */
+export function addDays(date: DateKey, delta: number): DateKey {
+  const [y, m, d] = date.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d + delta));
+  return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+}
+
 const toDate = (k: DateKey) => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
 
 /** "dezembro de 2026" */

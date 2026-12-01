@@ -157,11 +157,8 @@ const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /* ------------------------------ Datas ------------------------------ */
 
-export function addDays(date: DateKey, delta: number): DateKey {
-  const [y, m, d] = date.split('-').map(Number);
-  const t = new Date(Date.UTC(y, m - 1, d + delta));
-  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`;
-}
+import { addDays } from '../../lib/dates';
+export { addDays };
 
 /** Primeiro e último dia do mês de uma data. */
 export function monthRange(date: DateKey): [DateKey, DateKey] {

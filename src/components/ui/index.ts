@@ -8,3 +8,4 @@ export { Tabs, Segmented } from './Tabs';
 export { ProgressRing } from './ProgressRing';
 export { Checkbox, MonthNav, ProgressBar, Stat } from './Extras';
 export { MiniCalendar } from './MiniCalendar';
+export { AutoTextArea } from './AutoTextArea';

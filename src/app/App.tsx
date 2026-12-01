@@ -6,6 +6,7 @@ import { FeedbackProvider, EmptyState, Button } from '../components/ui';
 import { OverviewPage } from '../modules/overview/OverviewPage';
 import { FinancePage } from '../modules/finance/FinancePage';
 import { HealthPage } from '../modules/health/HealthPage';
+import { MindPage } from '../modules/mind/MindPage';
 import { ModuleUpcoming } from '../modules/shared/ModuleUpcoming';
 import { SettingsPage } from '../modules/settings/SettingsPage';
 import { StyleGuidePage } from '../modules/settings/StyleGuidePage';
@@ -31,7 +32,8 @@ export function App() {
             <Route index element={<OverviewPage />} />
             <Route path="/financas" element={<FinancePage />} />
             <Route path="/saude" element={<HealthPage />} />
-            {SECTIONS.filter((s) => !['overview', 'finance', 'health'].includes(s.id)).map((s) => (
+            <Route path="/mente" element={<MindPage />} />
+            {SECTIONS.filter((s) => !['overview', 'finance', 'health', 'mind'].includes(s.id)).map((s) => (
               <Route key={s.id} path={s.path} element={<ModuleUpcoming id={s.id} />} />
             ))}
             <Route path="/configuracoes" element={<SettingsPage />} />

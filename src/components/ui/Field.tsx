@@ -59,9 +59,18 @@ export function TextField({ label, hint, error, id, className, autoFocus, ...res
 export function TextArea({ label, hint, error, id, className, rows = 4, ...rest }: Common & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const auto = useId();
   const fid = id ?? auto;
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const { autoFocus } = rest;
+  useEffect(() => {
+    if (!autoFocus) return;
+    const r = requestAnimationFrame(() => ref.current?.focus());
+    return () => cancelAnimationFrame(r);
+  }, [autoFocus]);
   return (
     <Wrap label={label} hint={hint} error={error} id={fid}>
       <textarea
+        ref={ref}
+        data-autofocus={autoFocus || undefined}
         id={fid}
         rows={rows}
         className={[styles.control, styles.textarea, error ? styles.invalid : '', className].filter(Boolean).join(' ')}

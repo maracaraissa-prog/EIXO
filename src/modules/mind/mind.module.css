@@ -1,0 +1,536 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.late {
+  color: var(--danger);
+}
+
+.center {
+  text-align: center;
+  margin-top: var(--s-2);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+}
+
+.footLeft {
+  margin-right: auto;
+}
+
+.formNote {
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  background: var(--linen);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+}
+
+.formHint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--rose-deep);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.toolbar > p {
+  flex: 1;
+  min-width: 240px;
+}
+
+.btnRow {
+  display: inline-flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.inlineForm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.inlineForm > :first-child {
+  flex: 1;
+}
+
+.cardFoot {
+  margin-top: var(--s-4);
+}
+
+.simpleList {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.simpleList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ============ Temporada ============ */
+.seasonTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.seasonHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.seasonName {
+  font-size: var(--display-xl);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--coffee);
+  line-height: 1;
+}
+
+.seasonActions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.seasonView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s-6) var(--s-8);
+}
+
+.fieldCard {
+  border-top: 1px solid var(--champagne);
+  padding-top: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.fieldTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.fieldText {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.fieldEmpty {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--faint);
+}
+
+.fieldEmpty:hover {
+  color: var(--rose-deep);
+}
+
+.fieldEmptyText {
+  font-size: var(--text-sm);
+  color: var(--faint);
+}
+
+.habits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.habits li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--rose-mist);
+  color: var(--rose-deep);
+  font-size: var(--text-sm);
+}
+
+.letter {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--s-8);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  background-image: linear-gradient(transparent 31px, var(--linen) 32px);
+  background-size: 100% 32px;
+}
+
+.letterText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 32px;
+  color: var(--coffee);
+  white-space: pre-wrap;
+}
+
+.sealed {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  color: var(--coffee);
+}
+
+.seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--rose-deep);
+  color: var(--ivory);
+  font-size: 1.3rem;
+}
+
+.linked {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s-6);
+}
+
+/* ============ Linha do tempo ============ */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--s-6);
+  border-left: 1px solid var(--champagne);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.timelineItem {
+  position: relative;
+}
+
+.timelineDot {
+  position: absolute;
+  left: calc(var(--s-6) * -1 - 6px);
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rose-deep);
+}
+
+.timelineCard {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-6);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.timelineCard:hover {
+  border-color: var(--champagne);
+}
+
+.timelineName {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--coffee);
+  line-height: 1.1;
+}
+
+.timelineExcerpt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============ Objetivos & listas ============ */
+.horizons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s-5);
+}
+
+.goalList,
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.goalList li,
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.goalDone .goalTitle,
+.checkDone .checkText {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--champagne);
+}
+
+.goalCheck {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--champagne);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  transition: background var(--dur) var(--ease);
+}
+
+.goalCheck:hover {
+  border-color: var(--coffee);
+}
+
+.goalChecked {
+  background: var(--coffee);
+  border-color: var(--coffee);
+}
+
+.goalMain,
+.commitMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+
+.goalTitle,
+.checkText {
+  flex: 1;
+  color: var(--ink);
+}
+
+.goalMain:hover .goalTitle,
+.commitMain:hover .checkText {
+  color: var(--rose-deep);
+}
+
+.goalMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* ============ Conquistas ============ */
+.yearTitle {
+  font-size: var(--display-md);
+  font-style: italic;
+  color: var(--champagne);
+  margin-bottom: var(--s-3);
+}
+
+.achList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.achList li {
+  border-bottom: 1px solid var(--line);
+}
+
+.ach {
+  width: 100%;
+  display: flex;
+  gap: var(--s-5);
+  padding: var(--s-4) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.achDate {
+  flex-shrink: 0;
+  width: 64px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--rose-deep);
+}
+
+.achBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.achTitle {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--coffee);
+  line-height: 1.25;
+}
+
+.ach:hover .achTitle {
+  color: var(--rose-deep);
+}
+
+.achDesc {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+/* ============ Reflexões ============ */
+.reflList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.refl {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-6);
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.refl:hover {
+  border-color: var(--champagne);
+}
+
+.reflHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.reflDate {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reflTitle {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--coffee);
+}
+
+.reflText {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .seasonName {
+    font-size: 2.6rem;
+  }
+
+  .letter {
+    padding: var(--s-5);
+  }
+
+  .refl,
+  .timelineCard {
+    padding: var(--s-4);
+  }
+}
