@@ -21,22 +21,10 @@ import { currentMonth, dateBR, todayKey } from '../../../lib/dates';
 import { formatMoney, formatMoneyPlain, parseMoney } from '../../../lib/money';
 import { useSetting, setSetting } from '../../../services/settings';
 import { averageMonthlyExpense, balanceAt, monthlyNeeded } from '../calc';
-import { useAssetsData } from '../assetsData';
+import { useAssetsData, useExpenseByMonth } from '../assetsData';
 import { addGoalEntry, deleteGoal, deleteGoalEntry, DEFAULT_RESERVE, RESERVE_KEY, saveGoal, type ReserveConfig } from '../repo';
 import type { FinGoal } from '../types';
 import styles from '../finance.module.css';
-
-/** Despesas totais por mês (para a média da reserva). */
-export function useExpenseByMonth() {
-  return useLiveQuery(async () => {
-    const map = new Map<string, number>();
-    await db.finTransactions
-      .where('type')
-      .equals('expense')
-      .each((t) => map.set(t.month, (map.get(t.month) ?? 0) + t.amount));
-    return map;
-  }, []);
-}
 
 export function GoalsTab() {
   return (

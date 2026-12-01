@@ -12,6 +12,7 @@ import type {
   FinSnapshot,
   FinTransaction,
 } from '../modules/finance/types';
+import type { BodyRecord, CalorieGoal, Food, MealEntry, Workout } from '../modules/health/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -41,6 +42,12 @@ export class EixoDB extends Dexie {
   finGoals!: EntityTable<FinGoal, 'id'>;
   finGoalEntries!: EntityTable<FinGoalEntry, 'id'>;
 
+  healthFoods!: EntityTable<Food, 'id'>;
+  healthMeals!: EntityTable<MealEntry, 'id'>;
+  healthGoals!: EntityTable<CalorieGoal, 'id'>;
+  healthWorkouts!: EntityTable<Workout, 'id'>;
+  healthBody!: EntityTable<BodyRecord, 'id'>;
+
   constructor(name = 'eixo') {
     super(name);
 
@@ -63,11 +70,20 @@ export class EixoDB extends Dexie {
       finGoals: 'id',
       finGoalEntries: 'id, goalId, date',
     });
+
+    // Versão 3 — Saúde
+    this.version(3).stores({
+      healthFoods: 'id, name',
+      healthMeals: 'id, date, [date+meal], foodId',
+      healthGoals: 'id, from',
+      healthWorkouts: 'id, date, type',
+      healthBody: 'id, date',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -92,6 +108,11 @@ export const TABLE_LABELS: Record<string, string> = {
   finSnapshots: 'Finanças · registros de saldo',
   finGoals: 'Finanças · metas',
   finGoalEntries: 'Finanças · valores guardados',
+  healthFoods: 'Saúde · alimentos',
+  healthMeals: 'Saúde · refeições',
+  healthGoals: 'Saúde · metas de calorias',
+  healthWorkouts: 'Saúde · treinos',
+  healthBody: 'Saúde · evolução corporal',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

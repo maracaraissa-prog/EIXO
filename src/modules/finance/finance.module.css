@@ -13,7 +13,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: var(--s-5) var(--s-6);
   padding: var(--s-5) 0;
   border-top: 1px solid var(--line);

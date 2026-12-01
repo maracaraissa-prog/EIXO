@@ -7,3 +7,4 @@ export { FeedbackProvider, useConfirm, useToast } from './Feedback';
 export { Tabs, Segmented } from './Tabs';
 export { ProgressRing } from './ProgressRing';
 export { Checkbox, MonthNav, ProgressBar, Stat } from './Extras';
+export { MiniCalendar } from './MiniCalendar';

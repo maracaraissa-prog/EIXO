@@ -29,7 +29,7 @@ export function ProgressRing({ value, max, size = 168, stroke = 10, children, la
     <div style={{ position: 'relative', width: size, height: size }} role="img" aria-label={label}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: 'rotate(-90deg)' }}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--sand)" strokeWidth={stroke} />
-        <circle
+        {base > 0 && <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -39,7 +39,7 @@ export function ProgressRing({ value, max, size = 168, stroke = 10, children, la
           strokeLinecap="round"
           strokeDasharray={`${c * base} ${c}`}
           style={{ transition: 'stroke-dasharray 500ms var(--ease)' }}
-        />
+        />}
         {over > 0 && (
           <circle
             cx={size / 2}

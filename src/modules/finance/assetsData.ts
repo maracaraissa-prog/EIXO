@@ -28,3 +28,15 @@ export function useAssetsData(): AssetsData | undefined {
     return { assets, snaps, reserveNow };
   }, []);
 }
+
+/** Despesas totais por mês (para a média da reserva). */
+export function useExpenseByMonth() {
+  return useLiveQuery(async () => {
+    const map = new Map<string, number>();
+    await db.finTransactions
+      .where('type')
+      .equals('expense')
+      .each((t) => map.set(t.month, (map.get(t.month) ?? 0) + t.amount));
+    return map;
+  }, []);
+}

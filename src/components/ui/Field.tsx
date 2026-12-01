@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import styles from './Field.module.css';
 
 interface WrapProps {
@@ -31,14 +31,22 @@ function Wrap({ label, hint, error, id, children }: WrapProps) {
 
 type Common = { label: string; hint?: string; error?: string };
 
-export function TextField({ label, hint, error, id, className, ...rest }: Common & InputHTMLAttributes<HTMLInputElement>) {
+export function TextField({ label, hint, error, id, className, autoFocus, ...rest }: Common & InputHTMLAttributes<HTMLInputElement>) {
   const auto = useId();
   const fid = id ?? auto;
+  const ref = useRef<HTMLInputElement>(null);
+  // Foco ao aparecer (inclusive campos que surgem depois que a janela já abriu).
+  useEffect(() => {
+    if (!autoFocus) return;
+    const r = requestAnimationFrame(() => ref.current?.focus());
+    return () => cancelAnimationFrame(r);
+  }, [autoFocus]);
   return (
     <Wrap label={label} hint={hint} error={error} id={fid}>
       <input
+        ref={ref}
         id={fid}
-        data-autofocus={rest.autoFocus || undefined}
+        data-autofocus={autoFocus || undefined}
         className={[styles.control, error ? styles.invalid : '', className].filter(Boolean).join(' ')}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? `${fid}-msg` : undefined}

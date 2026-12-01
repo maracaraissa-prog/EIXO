@@ -1,0 +1,646 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.over {
+  color: var(--rose-deep);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footLeft {
+  margin-right: auto;
+}
+
+.formNote {
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  background: var(--linen);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.toolbar > :first-child {
+  flex: 1;
+  min-width: 200px;
+  max-width: 420px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-5) var(--s-6);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Navegação por dia ---------- */
+.dayNav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.dayNavLabel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 var(--s-2);
+}
+
+.dayNavTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--coffee);
+  line-height: 1.1;
+}
+
+.dayNavTitle::first-letter,
+.muted::first-letter {
+  text-transform: uppercase;
+}
+
+.datePick {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--ivory);
+  color: var(--coffee);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Anel ---------- */
+.ringRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  flex-wrap: wrap;
+}
+
+.ringNum {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ringLabel {
+  margin-top: 6px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 120px;
+}
+
+.ringFacts {
+  flex: 1;
+  min-width: 220px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-4);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.factValue {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.mealMini {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--text-sm);
+}
+
+.mealMini li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  color: var(--muted);
+}
+
+.mealMini li span:last-child {
+  color: var(--ink);
+}
+
+/* ---------- Refeições ---------- */
+.meals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: var(--s-5);
+}
+
+.mealTotal {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entryList > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.entry {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.entry:hover .entryName {
+  color: var(--rose-deep);
+}
+
+.entryText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entryName {
+  color: var(--ink);
+  transition: color var(--dur) var(--ease);
+}
+
+.entryKcal {
+  font-variant-numeric: tabular-nums;
+  color: var(--coffee);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mealActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.pickList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pickList li {
+  border-bottom: 1px solid var(--line);
+}
+
+.pickList li:last-child {
+  border-bottom: 0;
+}
+
+.pickList li.muted {
+  padding: var(--s-3);
+}
+
+.pickItem {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.pickItem:hover {
+  background: var(--linen);
+}
+
+.pickKcal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  color: var(--coffee);
+}
+
+.totalLine {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.totalLine strong {
+  color: var(--coffee);
+  font-size: 1.05rem;
+}
+
+.simpleList {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.simpleList li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Gráficos ---------- */
+.tooltip {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tooltip strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tooltipTitle {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--coffee);
+}
+
+.tooltipTitle::first-letter {
+  text-transform: uppercase;
+}
+
+.legend {
+  display: flex;
+  gap: var(--s-4);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-bottom: var(--s-3);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatchLine {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--rose-deep);
+}
+
+/* ---------- Histórico ---------- */
+.periodBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.periodNav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.periodLabel {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--coffee);
+  min-width: 12ch;
+  text-align: center;
+}
+
+.periodLabel::first-letter {
+  text-transform: uppercase;
+}
+
+.dayList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dayList li {
+  border-bottom: 1px solid var(--line);
+}
+
+.dayRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.dayRow:hover .dayRowDate {
+  color: var(--rose-deep);
+}
+
+.dayRowDate::first-letter {
+  text-transform: uppercase;
+}
+
+.dayRowValue {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Treinos ---------- */
+.checkin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.checkinTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--coffee);
+}
+
+.calNav {
+  margin-bottom: var(--s-4);
+}
+
+.freq {
+  list-style: none;
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  align-items: end;
+}
+
+.freq li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.freqBarWrap {
+  height: 100px;
+  width: 100%;
+  max-width: 22px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.freqBar {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  background: var(--chart-line);
+  border-radius: 4px 4px 0 0;
+}
+
+.freqVal {
+  font-size: var(--text-xs);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.freqLabel {
+  font-size: 0.65rem;
+  color: var(--faint);
+}
+
+.exList {
+  font-size: var(--text-xs);
+  color: var(--coffee);
+}
+
+.noteText {
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.exForm {
+  list-style: none;
+  margin: var(--s-2) 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.exForm li {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.exInput {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.exInput:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px var(--rose-mist);
+}
+
+/* ---------- Corpo ---------- */
+.measureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.photoStrip {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  margin: var(--s-2) 0;
+}
+
+.photoStrip > * {
+  width: 72px;
+}
+
+.recordRow .photoStrip {
+  padding-bottom: var(--s-3);
+}
+
+.photoEdit {
+  position: relative;
+}
+
+.photoEdit > button:last-child {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  background: rgba(252, 250, 245, 0.9);
+}
+
+.newPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  padding: 4px;
+  border: 1px dashed var(--champagne);
+  border-radius: var(--radius);
+  font-size: 0.65rem;
+  color: var(--muted);
+  word-break: break-all;
+  text-align: center;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.compareFotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.viewerImg {
+  aspect-ratio: auto;
+  max-height: 70vh;
+}
+
+.viewerImg img {
+  object-fit: contain;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  margin-top: var(--s-4);
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted);
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .ringRow {
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+
+  .exForm li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .exForm li input:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .table {
+    font-size: var(--text-xs);
+  }
+}
