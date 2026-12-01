@@ -1,5 +1,17 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { PhotoRow, SettingRow } from './types';
+import type {
+  FinAsset,
+  FinBudget,
+  FinCard,
+  FinCategory,
+  FinGoal,
+  FinGoalEntry,
+  FinInvoice,
+  FinRecurrence,
+  FinSnapshot,
+  FinTransaction,
+} from '../modules/finance/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -18,6 +30,17 @@ export class EixoDB extends Dexie {
   settings!: EntityTable<SettingRow, 'key'>;
   photos!: EntityTable<PhotoRow, 'id'>;
 
+  finCategories!: EntityTable<FinCategory, 'id'>;
+  finTransactions!: EntityTable<FinTransaction, 'id'>;
+  finRecurrences!: EntityTable<FinRecurrence, 'id'>;
+  finCards!: EntityTable<FinCard, 'id'>;
+  finInvoices!: EntityTable<FinInvoice, 'id'>;
+  finBudgets!: EntityTable<FinBudget, 'id'>;
+  finAssets!: EntityTable<FinAsset, 'id'>;
+  finSnapshots!: EntityTable<FinSnapshot, 'id'>;
+  finGoals!: EntityTable<FinGoal, 'id'>;
+  finGoalEntries!: EntityTable<FinGoalEntry, 'id'>;
+
   constructor(name = 'eixo') {
     super(name);
 
@@ -25,11 +48,26 @@ export class EixoDB extends Dexie {
       settings: '&key',
       photos: 'id, [ownerType+ownerId], ownerType, createdAt',
     });
+
+    // Versão 2 — Finanças
+    this.version(2).stores({
+      finCategories: 'id, kind',
+      finTransactions:
+        'id, month, date, status, type, categoryId, cardId, [cardId+month], recurrenceId, [recurrenceId+recurrenceMonth], installmentGroup',
+      finRecurrences: 'id',
+      finCards: 'id',
+      finInvoices: 'id, cardId, month',
+      finBudgets: 'id, month, categoryId',
+      finAssets: 'id, kind',
+      finSnapshots: 'id, assetId, date, [assetId+date]',
+      finGoals: 'id',
+      finGoalEntries: 'id, goalId, date',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -44,6 +82,16 @@ export const db = new EixoDB();
 export const TABLE_LABELS: Record<string, string> = {
   settings: 'Preferências',
   photos: 'Fotografias',
+  finCategories: 'Finanças · categorias',
+  finTransactions: 'Finanças · lançamentos',
+  finRecurrences: 'Finanças · recorrências',
+  finCards: 'Finanças · cartões',
+  finInvoices: 'Finanças · faturas pagas',
+  finBudgets: 'Finanças · orçamentos',
+  finAssets: 'Finanças · patrimônio',
+  finSnapshots: 'Finanças · registros de saldo',
+  finGoals: 'Finanças · metas',
+  finGoalEntries: 'Finanças · valores guardados',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

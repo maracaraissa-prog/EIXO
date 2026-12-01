@@ -1,0 +1,768 @@
+/* ============ Estrutura ============ */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.monthBar {
+  display: flex;
+  justify-content: flex-start;
+  margin: calc(var(--s-2) * -1) 0 var(--s-6);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--s-5) var(--s-6);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--s-3);
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.h2 {
+  font-size: var(--display-sm);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.negative {
+  color: var(--danger);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+}
+
+.cardTotal {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.details > summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  padding: var(--s-2) 0;
+}
+
+/* ============ Formulários ============ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.formNote {
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  background: var(--linen);
+  border-radius: var(--radius);
+  padding: var(--s-3) var(--s-4);
+}
+
+.checkCell {
+  display: flex;
+  align-items: center;
+  padding-top: 22px;
+}
+
+.footLeft {
+  margin-right: auto;
+}
+
+.inlineForm {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+}
+
+.inlineForm > :first-child {
+  flex: 1;
+}
+
+/* ============ Lançamentos ============ */
+.dayGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.dayTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.dayTitle::first-letter {
+  text-transform: uppercase;
+}
+
+.txList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.txRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.txStatus,
+.txStatusCard {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.txStatus {
+  border: 1.5px solid var(--champagne);
+  background: transparent;
+  color: var(--ivory);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.txStatus:hover {
+  border-color: var(--coffee);
+}
+
+.txStatusDone {
+  background: var(--coffee);
+  border-color: var(--coffee);
+}
+
+.txStatusCard {
+  color: var(--faint);
+  border: 1px dashed var(--sand);
+}
+
+.txMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.txMain:hover .txDesc {
+  color: var(--rose-deep);
+}
+
+.txText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.txDesc {
+  color: var(--ink);
+  font-size: var(--text-base);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease);
+}
+
+.txMeta {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.txRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.txAmount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--coffee);
+  white-space: nowrap;
+}
+
+.amountIncome {
+  color: var(--ok);
+}
+
+.totalsBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-4);
+  background: var(--linen);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.totalsBar strong {
+  color: var(--coffee);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* ============ Categorias ============ */
+.catList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.catName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+/* ============ Contas a pagar ============ */
+.billList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bill {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.billDone {
+  opacity: 0.7;
+}
+
+.billDate {
+  flex-shrink: 0;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.billDay {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums;
+}
+
+.billMonth {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.billMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 0;
+}
+
+button.billMain:not(:disabled):hover .txDesc {
+  color: var(--rose-deep);
+}
+
+button.billMain:disabled {
+  cursor: default;
+}
+
+.billRight {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-shrink: 0;
+}
+
+/* ============ Cartões ============ */
+.invoiceHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.invoiceTotal {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--coffee);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.invoiceActions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.limit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) 0;
+}
+
+/* ============ Planejamento ============ */
+.budgetHead,
+.budgetRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 2fr) 1fr 1fr 1fr;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.budgetHead {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.budgetHead span:not(:first-child),
+.budgetRow > span:not(:first-child):not(.budgetBar) {
+  text-align: right;
+}
+
+.budgetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.budgetRow {
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.budgetName {
+  color: var(--ink);
+}
+
+.budgetInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  text-align: right;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.budgetInput:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px var(--rose-mist);
+}
+
+.inputInvalid {
+  border-color: var(--danger);
+}
+
+.budgetBar {
+  grid-column: 1 / -1;
+  padding-bottom: 2px;
+}
+
+/* ============ Gráficos ============ */
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.chartBox {
+  width: 100%;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  gap: var(--s-4);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tooltip {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--text-xs);
+  min-width: 180px;
+}
+
+.tooltipTitle {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--coffee);
+  margin-bottom: 4px;
+}
+
+.tooltipTitle::first-letter {
+  text-transform: uppercase;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.tooltipRow strong {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dataTable {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.dataTable summary {
+  cursor: pointer;
+}
+
+.dataTable table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--s-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.dataTable th,
+.dataTable td {
+  text-align: right;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dataTable th:first-child,
+.dataTable td:first-child {
+  text-align: left;
+}
+
+.catBars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.catBars li {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--text-sm);
+}
+
+.catBarName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catBarTrack {
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.catBarFill {
+  display: block;
+  height: 14px;
+  min-width: 3px;
+  background: var(--chart-expense);
+  border-radius: 0 4px 4px 0;
+}
+
+.catBarValue {
+  display: flex;
+  gap: var(--s-2);
+  align-items: baseline;
+  justify-content: flex-end;
+  min-width: 120px;
+  color: var(--ink);
+}
+
+.catBarPct {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  min-width: 3ch;
+  text-align: right;
+}
+
+/* ============ Patrimônio ============ */
+.assetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.asset {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.asset:last-child {
+  border-bottom: 0;
+}
+
+.assetMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assetMain .txDesc {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+.assetBalance {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.assetActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--muted);
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.rowActions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ============ Metas ============ */
+.goalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--s-5);
+}
+
+.goalGrid > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.goalValue {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  color: var(--coffee);
+}
+
+.goalValue .muted {
+  font-family: var(--font-sans);
+}
+
+.goalActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+
+/* ============ Celular ============ */
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bill {
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+  }
+
+  .billMain {
+    flex: 1 1 calc(100% - 64px);
+  }
+
+  .billRight {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 60px;
+  }
+
+  .budgetHead {
+    display: none;
+  }
+
+  .budgetRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .budgetRow > span:not(:first-child):not(.budgetBar) {
+    text-align: left;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .asset {
+    grid-template-columns: 1fr auto;
+  }
+
+  .assetActions {
+    grid-column: 1 / -1;
+  }
+
+  .catBars li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .catBarTrack {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .checkCell {
+    padding-top: 0;
+  }
+}

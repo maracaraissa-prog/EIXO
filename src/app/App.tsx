@@ -4,6 +4,7 @@ import { GlobalErrors } from './GlobalErrors';
 import { SECTIONS } from './sections';
 import { FeedbackProvider, EmptyState, Button } from '../components/ui';
 import { OverviewPage } from '../modules/overview/OverviewPage';
+import { FinancePage } from '../modules/finance/FinancePage';
 import { ModuleUpcoming } from '../modules/shared/ModuleUpcoming';
 import { SettingsPage } from '../modules/settings/SettingsPage';
 import { StyleGuidePage } from '../modules/settings/StyleGuidePage';
@@ -27,7 +28,8 @@ export function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<OverviewPage />} />
-            {SECTIONS.filter((s) => s.id !== 'overview').map((s) => (
+            <Route path="/financas" element={<FinancePage />} />
+            {SECTIONS.filter((s) => s.id !== 'overview' && s.id !== 'finance').map((s) => (
               <Route key={s.id} path={s.path} element={<ModuleUpcoming id={s.id} />} />
             ))}
             <Route path="/configuracoes" element={<SettingsPage />} />

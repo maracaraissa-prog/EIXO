@@ -31,6 +31,12 @@
   --danger: #9a4f4a;
   --danger-mist: #f3e1dd;
 
+  /* Gráficos — validados para daltonismo (dataviz): receitas × despesas */
+  --chart-income: #c19a48;
+  --chart-expense: #a24f4a;
+  --chart-line: #5b4338;
+  --chart-grid: #ebe3d6;
+
   /* Tipografia */
   --font-serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

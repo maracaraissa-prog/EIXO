@@ -38,6 +38,7 @@ export function TextField({ label, hint, error, id, className, ...rest }: Common
     <Wrap label={label} hint={hint} error={error} id={fid}>
       <input
         id={fid}
+        data-autofocus={rest.autoFocus || undefined}
         className={[styles.control, error ? styles.invalid : '', className].filter(Boolean).join(' ')}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? `${fid}-msg` : undefined}

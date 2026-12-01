@@ -22,7 +22,11 @@ export function Modal({ open, onClose, title, eyebrow, children, footer, size = 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      // O <dialog> move o foco para o 1º botão; devolvemos ao campo marcado.
+      requestAnimationFrame(() => d.querySelector<HTMLElement>('[data-autofocus]')?.focus());
+    }
     if (!open && d.open) d.close();
   }, [open]);
 

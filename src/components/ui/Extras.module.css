@@ -1,0 +1,163 @@
+/* Checkbox */
+.check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  position: relative;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--champagne);
+  border-radius: 6px;
+  background: #fff;
+  color: transparent;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.check input:checked + .box {
+  background: var(--coffee);
+  border-color: var(--coffee);
+  color: var(--ivory);
+}
+
+.check input:focus-visible + .box {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkHint {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* Navegação de meses */
+.monthNav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.navBtn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  border-radius: var(--radius-pill);
+  color: var(--coffee);
+}
+
+.navBtn:hover {
+  border-color: var(--champagne);
+}
+
+.monthLabel {
+  min-width: 11ch;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--coffee);
+  padding: 0 var(--s-2);
+}
+
+.monthLabel::first-letter {
+  text-transform: uppercase;
+}
+
+.todayBtn {
+  margin-left: var(--s-2);
+  border: 0;
+  background: none;
+  font-size: var(--text-xs);
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Barra de progresso */
+.bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.barFill,
+.barOver {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 400ms var(--ease);
+}
+
+.barFill {
+  background: var(--coffee);
+}
+
+.barOver {
+  background: var(--rose-deep);
+}
+
+/* Indicador */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.statValue {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--coffee);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.stat_positive {
+  color: var(--ok);
+}
+
+.stat_negative {
+  color: var(--danger);
+}
+
+.statSub {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .statValue {
+    font-size: 1.55rem;
+  }
+
+  .monthLabel {
+    font-size: 1.2rem;
+    min-width: 0;
+  }
+}
