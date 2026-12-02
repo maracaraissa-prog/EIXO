@@ -101,6 +101,21 @@ img {
   border: 0;
 }
 
+@media (max-width: 960px) {
+  :root {
+    --bottom-nav: 64px;
+  }
+}
+
+/* Evita o "zoom" do iPhone ao tocar em campos e o atraso de toque. */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

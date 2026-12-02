@@ -4,6 +4,7 @@ import { Sidebar } from './Sidebar';
 import { Icon } from '../components/ui/Icon';
 import { BackupReminder } from './BackupReminder';
 import { ErrorBoundary } from './ErrorBoundary';
+import { BottomNav } from './BottomNav';
 import styles from './Layout.module.css';
 
 export function Layout() {
@@ -59,6 +60,8 @@ export function Layout() {
           </ErrorBoundary>
         </div>
       </main>
+
+      <BottomNav onMenu={() => setMenuOpen(true)} />
     </div>
   );
 }

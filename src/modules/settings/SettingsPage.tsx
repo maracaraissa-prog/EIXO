@@ -19,6 +19,7 @@ import { getStorageInfo, requestPersistence } from '../../services/storage';
 import { photoStats } from '../../services/photos';
 import { formatAgo, formatBytes, formatDateTime } from '../../lib/format';
 import { saveFile } from '../../lib/saveFile';
+import { useInstall } from '../../services/install';
 import styles from './SettingsPage.module.css';
 
 export function SettingsPage() {
@@ -30,6 +31,7 @@ export function SettingsPage() {
         subtitle="Onde ficam, como protegê-los e como levá-los com você."
       />
       <div className={styles.stack}>
+        <InstallSection />
         <BackupSection />
         <RestoreSection />
         <Grid min={320}>
@@ -395,6 +397,67 @@ function StorageSection() {
 /* =====================================================================
  * PRIVACIDADE
  * =================================================================== */
+
+/* =====================================================================
+ * INSTALAÇÃO
+ * =================================================================== */
+
+function InstallSection() {
+  const install = useInstall();
+  const toast = useToast();
+
+  return (
+    <Card title="Instalar o EIXO" eyebrow="Celular e computador">
+      {install.installed ? (
+        <p className={styles.statusMain}>
+          <Tag tone="ok">Instalado</Tag> Você está usando o EIXO como aplicativo. Ele funciona mesmo sem internet.
+        </p>
+      ) : (
+        <div className={styles.prose}>
+          <p>Instale o EIXO para abri-lo como um aplicativo, com ícone próprio, em tela cheia e funcionando sem internet. Instalar também ajuda a proteger os dados contra limpeza automática do navegador.</p>
+          {install.canPrompt && (
+            <p>
+              <Button
+                variant="primary"
+                icon="download"
+                onClick={async () => {
+                  const ok = await install.prompt();
+                  toast(ok ? 'EIXO instalado' : 'Instalação cancelada', ok ? 'ok' : 'default');
+                }}
+              >
+                Instalar agora
+              </Button>
+            </p>
+          )}
+          {install.ios ? (
+            <ol className={styles.steps}>
+              <li>Abra este endereço no <strong>Safari</strong>.</li>
+              <li>Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).</li>
+              <li>Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</li>
+            </ol>
+          ) : (
+            !install.canPrompt && (
+              <ol className={styles.steps}>
+                <li>
+                  <strong>Android (Chrome):</strong> menu ⋮ → <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.
+                </li>
+                <li>
+                  <strong>iPhone (Safari):</strong> Compartilhar → <strong>Adicionar à Tela de Início</strong>.
+                </li>
+                <li>
+                  <strong>Computador (Chrome ou Edge):</strong> ícone de instalação na barra de endereço.
+                </li>
+              </ol>
+            )
+          )}
+          <p className={styles.note}>
+            Importante: cada aparelho guarda os próprios dados. O EIXO instalado no celular não vê os registros do computador. Para levar os dados de um para o outro, use o backup abaixo.
+          </p>
+        </div>
+      )}
+    </Card>
+  );
+}
 
 function PrivacySection() {
   return (

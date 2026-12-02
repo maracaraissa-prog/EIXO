@@ -78,6 +78,9 @@
   --content-max: 1120px;
   --topbar-h: 56px;
 
+  /* Altura da barra inferior do celular (0 no computador) */
+  --bottom-nav: 0px;
+
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
 }

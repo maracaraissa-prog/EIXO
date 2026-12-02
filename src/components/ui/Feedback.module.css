@@ -5,7 +5,7 @@
 .toasts {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
+  bottom: calc(var(--s-6) + env(safe-area-inset-bottom) + var(--bottom-nav));
   transform: translateX(-50%);
   z-index: 200;
   display: flex;
