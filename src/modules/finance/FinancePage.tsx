@@ -64,6 +64,15 @@ export function FinancePage() {
     openEdit: (tx) => setForm({ open: true, tx, type: tx.type }),
   };
 
+  // Atalho da Visão geral: /financas?novo=despesa abre o formulário direto.
+  const novo = params.get('novo');
+  useEffect(() => {
+    if (novo !== 'despesa' && novo !== 'receita') return;
+    setForm({ open: true, tx: null, type: novo === 'receita' ? 'income' : 'expense' });
+    update({ novo: null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [novo]);
+
   return (
     <>
       <PageHeader

@@ -21,6 +21,7 @@ import type { Assessment, Course, Material, Review, StudyNote, StudySession, Sub
 import type { AgendaEvent } from '../modules/agenda/types';
 import type { Project, ProjectLog, ProjectStage, ProjectTask } from '../modules/projects/types';
 import type { LibraryItem } from '../modules/library/types';
+import type { HabitCheck } from '../modules/overview/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -88,6 +89,8 @@ export class EixoDB extends Dexie {
   projectTasks!: EntityTable<ProjectTask, 'id'>;
   projectLogs!: EntityTable<ProjectLog, 'id'>;
   libraryItems!: EntityTable<LibraryItem, 'id'>;
+
+  habitChecks!: EntityTable<HabitCheck, 'id'>;
 
   constructor(name = 'eixo') {
     super(name);
@@ -168,11 +171,16 @@ export class EixoDB extends Dexie {
       projectLogs: 'id, projectId, date',
       libraryItems: 'id, kind, status, *tags',
     });
+
+    // Versão 9 — Hábitos do dia (Visão geral)
+    this.version(9).stores({
+      habitChecks: 'id, date, habit',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -230,6 +238,7 @@ export const TABLE_LABELS: Record<string, string> = {
   projectTasks: 'Projetos · tarefas',
   projectLogs: 'Projetos · histórico',
   libraryItems: 'Biblioteca',
+  habitChecks: 'Hábitos · registros diários',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

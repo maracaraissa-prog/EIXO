@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Button, Card, IconButton, Icon, ProgressRing, useToast } from '../../../components/ui';
 import { db } from '../../../db/db';
@@ -13,7 +13,15 @@ import styles from '../health.module.css';
 
 const kcal = (v: number) => `${formatNumber(v, 0)} kcal`;
 
-export function FoodDayTab({ day, onDay }: { day: DateKey; onDay: (d: DateKey) => void }) {
+/** Refeição mais provável pelo horário (para o atalho de registro rápido). */
+function mealByHour(h: number): MealSlot {
+  if (h < 10) return 'breakfast';
+  if (h < 15) return 'lunch';
+  if (h < 18) return 'snack';
+  return 'dinner';
+}
+
+export function FoodDayTab({ day, onDay, autoOpen, onAutoOpened }: { day: DateKey; onDay: (d: DateKey) => void; autoOpen?: boolean; onAutoOpened?: () => void }) {
   const entries = useLiveQuery(() => db.healthMeals.where('date').equals(day).toArray(), [day]);
   const yesterday = addDays(day, -1);
   const prevMeals = useLiveQuery(async () => new Set((await db.healthMeals.where('date').equals(yesterday).toArray()).map((e) => e.meal)), [yesterday]);
@@ -23,6 +31,13 @@ export function FoodDayTab({ day, onDay }: { day: DateKey; onDay: (d: DateKey) =
   const [goalOpen, setGoalOpen] = useState(false);
 
   const totals = useMemo(() => dayTotals(entries ?? []), [entries]);
+
+  useEffect(() => {
+    if (!autoOpen) return;
+    setForm({ open: true, meal: mealByHour(new Date().getHours()), entry: null });
+    onAutoOpened?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoOpen]);
   const isToday = day === todayKey();
 
   if (!entries || goal === undefined || !prevMeals) return null;

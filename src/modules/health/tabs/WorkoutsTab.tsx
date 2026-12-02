@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   Button,
@@ -24,12 +24,19 @@ import { deleteWorkout, saveWorkout } from '../repo';
 import type { Workout, WorkoutExercise } from '../types';
 import styles from '../health.module.css';
 
-export function WorkoutsTab() {
+export function WorkoutsTab({ autoOpen, onAutoOpened }: { autoOpen?: boolean; onAutoOpened?: () => void }) {
   const [month, setMonth] = useState<MonthKey>(currentMonth());
   const [selected, setSelected] = useState<DateKey | null>(null);
   const [form, setForm] = useState<{ open: boolean; workout: Workout | null; date: DateKey }>({ open: false, workout: null, date: todayKey() });
   const all = useLiveQuery(() => db.healthWorkouts.orderBy('date').toArray(), []);
   const today = todayKey();
+
+  useEffect(() => {
+    if (!autoOpen) return;
+    setForm({ open: true, workout: null, date: todayKey() });
+    onAutoOpened?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoOpen]);
 
   const monthList = useMemo(() => (all ?? []).filter((w) => w.date.startsWith(month)), [all, month]);
   const marks = useMemo(() => new Set(monthList.map((w) => w.date)), [monthList]);

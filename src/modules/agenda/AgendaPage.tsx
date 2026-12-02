@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Button, Card, Checkbox, FieldRow, IconButton, Modal, PageHeader, Segmented, SelectField, TextArea, TextField, useConfirm, useToast } from '../../components/ui';
 import { sectionNumber } from '../../app/sections';
@@ -30,6 +30,15 @@ export function AgendaPage() {
   const [hidden, setHidden] = useState<Set<AgendaSource>>(loadHidden);
   const [showFilters, setShowFilters] = useState(false);
   const [form, setForm] = useState<{ open: boolean; e: AgendaEvent | null; date: DateKey }>({ open: false, e: null, date: today });
+
+  // Atalho da Visão geral: /agenda?novo=evento
+  const [params, setParams] = useSearchParams();
+  useEffect(() => {
+    if (params.get('novo') !== 'evento') return;
+    setForm({ open: true, e: null, date: today });
+    setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
 
   const [from, to] = useMemo<[DateKey, DateKey]>(() => {
     if (view === 'dia') return [anchor, anchor];

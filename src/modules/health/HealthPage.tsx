@@ -32,15 +32,18 @@ export function HealthPage() {
   };
 
   const openDay = (d: DateKey) => update({ aba: null, dia: d === todayKey() ? null : d });
+  /** Atalhos da Visão geral: ?novo=refeicao ou ?novo=treino */
+  const novo = params.get('novo');
+  const clearNovo = () => update({ novo: null });
 
   return (
     <>
       <PageHeader eyebrow={`Área ${sectionNumber('health')}`} title="Saúde" subtitle="Alimentação, treinos e evolução corporal." />
       <Tabs label="Seções de Saúde" value={tab} onChange={(v) => update({ aba: v === 'alimentacao' ? null : v })} options={[...TABS]} />
-      {tab === 'alimentacao' && <FoodDayTab day={day} onDay={openDay} />}
+      {tab === 'alimentacao' && <FoodDayTab day={day} onDay={openDay} autoOpen={novo === 'refeicao'} onAutoOpened={clearNovo} />}
       {tab === 'historico' && <FoodHistoryTab onOpenDay={openDay} />}
       {tab === 'alimentos' && <FoodCatalogTab />}
-      {tab === 'treinos' && <WorkoutsTab />}
+      {tab === 'treinos' && <WorkoutsTab autoOpen={novo === 'treino'} onAutoOpened={clearNovo} />}
       {tab === 'corpo' && <BodyTab />}
     </>
   );
