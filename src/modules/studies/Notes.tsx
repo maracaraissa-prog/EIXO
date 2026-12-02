@@ -197,7 +197,7 @@ function MaterialForm({ state, onClose, defaultSubject }: { state: { open: boole
     setF({ title: state.m?.title ?? '', kind: state.m?.kind ?? 'link', url: state.m?.url ?? '', subjectId: state.m?.subjectId ?? defaultSubject, notes: state.m?.notes ?? '' });
     setError('');
   }
-  const set = (p: Partial<typeof f>) => setF({ ...f, ...p });
+  const set = (p: Partial<typeof f>) => setF((prev) => ({ ...prev, ...p }));
 
   const save = async () => {
     if (!f.title.trim()) return setError('Informe o título.');

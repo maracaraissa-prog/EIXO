@@ -18,6 +18,9 @@ import type { JournalPost } from '../modules/journal/types';
 import type { Album } from '../modules/memories/types';
 import type { Gratitude, Intention, Novena, Practice, Prayer, ReligiousDate, SpiritualEntry } from '../modules/spirituality/types';
 import type { Assessment, Course, Material, Review, StudyNote, StudySession, Subject } from '../modules/studies/types';
+import type { AgendaEvent } from '../modules/agenda/types';
+import type { Project, ProjectLog, ProjectStage, ProjectTask } from '../modules/projects/types';
+import type { LibraryItem } from '../modules/library/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -78,6 +81,13 @@ export class EixoDB extends Dexie {
   reviews!: EntityTable<Review, 'id'>;
   studyNotes!: EntityTable<StudyNote, 'id'>;
   materials!: EntityTable<Material, 'id'>;
+
+  events!: EntityTable<AgendaEvent, 'id'>;
+  projects!: EntityTable<Project, 'id'>;
+  projectStages!: EntityTable<ProjectStage, 'id'>;
+  projectTasks!: EntityTable<ProjectTask, 'id'>;
+  projectLogs!: EntityTable<ProjectLog, 'id'>;
+  libraryItems!: EntityTable<LibraryItem, 'id'>;
 
   constructor(name = 'eixo') {
     super(name);
@@ -148,11 +158,21 @@ export class EixoDB extends Dexie {
       studyNotes: 'id, subjectId, updatedAt',
       materials: 'id, subjectId',
     });
+
+    // Versão 8 — Agenda, Projetos e Biblioteca
+    this.version(8).stores({
+      events: 'id, date, kind',
+      projects: 'id, status, area',
+      projectStages: 'id, projectId',
+      projectTasks: 'id, projectId, stageId, dueDate',
+      projectLogs: 'id, projectId, date',
+      libraryItems: 'id, kind, status, *tags',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -204,6 +224,12 @@ export const TABLE_LABELS: Record<string, string> = {
   reviews: 'Estudos · revisões',
   studyNotes: 'Estudos · anotações',
   materials: 'Estudos · materiais',
+  events: 'Agenda · eventos',
+  projects: 'Projetos',
+  projectStages: 'Projetos · etapas',
+  projectTasks: 'Projetos · tarefas',
+  projectLogs: 'Projetos · histórico',
+  libraryItems: 'Biblioteca',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;

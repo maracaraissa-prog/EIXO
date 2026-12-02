@@ -1,0 +1,380 @@
+.muted {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.errorText {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.footLeft {
+  margin-right: auto;
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  padding: 0 var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--rose-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note {
+  margin-top: var(--s-6);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--coffee);
+  min-width: 10ch;
+  text-align: center;
+  padding: 0 var(--s-2);
+}
+
+.title::first-letter {
+  text-transform: uppercase;
+}
+
+.barRight {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-4);
+  margin-bottom: var(--s-4);
+  background: var(--linen);
+  border-radius: var(--radius);
+}
+
+.srcLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cores das fontes — discretas, derivadas da paleta */
+.srcDot,
+.srcBar {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--faint);
+}
+
+.srcBar {
+  width: 3px;
+  height: auto;
+  align-self: stretch;
+  border-radius: 2px;
+}
+
+.s_agenda {
+  background: var(--coffee);
+}
+
+.s_pessoal {
+  background: var(--rose-deep);
+}
+
+.s_financas {
+  background: var(--chart-income);
+}
+
+.s_estudos {
+  background: #6f7f99;
+}
+
+.s_aulas {
+  background: #a9b4c6;
+}
+
+.s_treinos {
+  background: var(--ok);
+}
+
+.s_novenas {
+  background: #8a7397;
+}
+
+.s_liturgia {
+  background: var(--champagne);
+}
+
+.s_projetos {
+  background: var(--rose);
+}
+
+/* Mês */
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--ivory);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.monthHead {
+  padding: var(--s-2);
+  text-align: center;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--linen);
+}
+
+.cell {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  min-width: 0;
+}
+
+.cell:hover {
+  background: var(--paper);
+}
+
+.outside {
+  background: rgba(241, 235, 225, 0.45);
+}
+
+.outside .cellNum {
+  color: var(--faint);
+}
+
+.cellNum {
+  font-size: var(--text-sm);
+  color: var(--coffee);
+  font-variant-numeric: tabular-nums;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.isToday .cellNum {
+  background: var(--rose-deep);
+  color: var(--ivory);
+}
+
+.cellItems {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+
+.chipText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipDone .chipText {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--champagne);
+}
+
+.more {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.dots {
+  display: none;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+/* Semana */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.weekDay {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s-3);
+  min-width: 0;
+  min-height: 160px;
+}
+
+.weekDay.isToday {
+  border-color: var(--rose);
+}
+
+.weekHead {
+  border: 0;
+  background: none;
+  padding: 0 0 var(--s-2);
+  width: 100%;
+  text-align: left;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.weekHead span {
+  color: var(--coffee);
+}
+
+.emptyDay {
+  color: var(--faint);
+  font-size: var(--text-sm);
+}
+
+/* Lista de itens */
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-2);
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.item:hover {
+  background: var(--linen);
+}
+
+.itemTime {
+  flex-shrink: 0;
+  min-width: 3.2em;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.itemDetail {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.itemDone .itemTitle {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--champagne);
+}
+
+.dayFoot {
+  margin-top: var(--s-4);
+}
+
+@media (max-width: 900px) {
+  .week {
+    grid-template-columns: 1fr;
+  }
+
+  .weekDay {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .cell {
+    min-height: 58px;
+    padding: 4px 2px;
+    align-items: center;
+  }
+
+  .cellItems {
+    display: none;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  .monthHead {
+    padding: 6px 0;
+    font-size: 0.62rem;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+}

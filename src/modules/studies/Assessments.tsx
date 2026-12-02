@@ -108,7 +108,7 @@ function AssessmentForm({ state, onClose }: { state: { open: boolean; a: Assessm
     });
     setError('');
   }
-  const set = (patch: Partial<typeof f>) => setF({ ...f, ...patch });
+  const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
 
   const save = async () => {
     if (!f.title.trim()) return setError('Dê um nome (ex.: Prova 1, Trabalho final).');

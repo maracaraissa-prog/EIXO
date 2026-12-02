@@ -98,7 +98,7 @@ function CourseForm({ state, onClose }: { state: { open: boolean; c: Course | nu
     });
     setError('');
   }
-  const set = (patch: Partial<typeof f>) => setF({ ...f, ...patch });
+  const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
 
   const save = async () => {
     if (!f.name.trim()) return setError('Informe o nome do curso.');
@@ -296,7 +296,7 @@ function SubjectForm({ state, onClose }: { state: { open: boolean; s: Subject | 
     setSlots(s?.schedule ?? []);
     setError('');
   }
-  const set = (patch: Partial<typeof f>) => setF({ ...f, ...patch });
+  const set = (patch: Partial<typeof f>) => setF((prev) => ({ ...prev, ...patch }));
 
   const save = async () => {
     if (!f.name.trim()) return setError('Informe o nome da disciplina.');
