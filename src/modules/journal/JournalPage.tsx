@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Button, Card, EmptyState, FieldRow, IconButton, Modal, SelectField, Tag, TextArea, TextField, useConfirm, useToast } from '../../components/ui';
 import { PageHeader } from '../../components/ui';
@@ -14,6 +14,7 @@ import { createPost, deletePost, updatePost } from './repo';
 import { JOURNAL_PHOTO_OWNER, type JournalPost } from './types';
 import styles from './journal.module.css';
 
+const PAGE = 30;
 const timeOf = (iso: string) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 export function JournalPage() {
@@ -38,15 +39,21 @@ export function JournalPage() {
     return list;
   }, [posts, category, tag, query, order]);
 
+  // Mostra 30 publicações por vez (o feed continua rápido mesmo com anos de registros).
+  const [limit, setLimit] = useState(PAGE);
+  useEffect(() => setLimit(PAGE), [query, category, tag, order]);
+  const shown = filtered.slice(0, limit);
+
   const groups = useMemo(() => {
     const out: { date: string; items: JournalPost[] }[] = [];
-    for (const p of filtered) {
+    for (const p of shown) {
       const last = out[out.length - 1];
       if (last && last.date === p.date) last.items.push(p);
       else out.push({ date: p.date, items: [p] });
     }
     return out;
-  }, [filtered]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered, limit]);
 
   const filtering = Boolean(query || category || tag);
 
@@ -98,6 +105,11 @@ export function JournalPage() {
                 ))}
               </section>
             ))
+          )}
+          {filtered.length > shown.length && (
+            <Button variant="quiet" onClick={() => setLimit((l) => l + PAGE)}>
+              Mostrar publicações anteriores ({filtered.length - shown.length} restantes)
+            </Button>
           )}
         </div>
 

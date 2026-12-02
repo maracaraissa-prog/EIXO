@@ -20,12 +20,15 @@ export function AutoTextArea({ label, value, onSave, placeholder, rows = 4, hint
   const last = useRef(value);
   const timer = useRef<number | undefined>(undefined);
   const editing = useRef(false);
+  /** Último texto digitado (ainda não necessariamente salvo). */
+  const pending = useRef(value);
 
   // Atualiza se o valor mudar por fora (ex.: trocar de mês), mas não durante a digitação.
   useEffect(() => {
     if (!editing.current) {
       setText(value);
       last.current = value;
+      pending.current = value;
     }
   }, [value]);
 
@@ -42,7 +45,17 @@ export function AutoTextArea({ label, value, onSave, placeholder, rows = 4, hint
     }
   };
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // Se a tela for fechada antes do salvamento automático (ex.: trocar de
+  // página logo após digitar), salva o que estiver pendente — nada se perde.
+  const saveRef = useRef(onSave);
+  saveRef.current = onSave;
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      if (pending.current !== last.current) void Promise.resolve(saveRef.current(pending.current)).catch(() => undefined);
+    },
+    [],
+  );
 
   const statusText = status === 'saving' ? 'Salvando…' : status === 'saved' ? 'Salvo' : status === 'error' ? 'Não foi possível salvar' : hint;
 
@@ -57,6 +70,7 @@ export function AutoTextArea({ label, value, onSave, placeholder, rows = 4, hint
       onChange={(e) => {
         const v = e.target.value;
         setText(v);
+        pending.current = v;
         setStatus('idle');
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(() => flush(v), 1200);

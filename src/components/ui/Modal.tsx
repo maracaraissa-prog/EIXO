@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { IconButton } from './Button';
 import styles from './Modal.module.css';
 
@@ -18,6 +18,7 @@ interface ModalProps {
  */
 export function Modal({ open, onClose, title, eyebrow, children, footer, size = 'md' }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const d = ref.current;
@@ -38,17 +39,16 @@ export function Modal({ open, onClose, title, eyebrow, children, footer, size = 
         e.preventDefault();
         onClose();
       }}
-      onClick={(e) => {
-        if (e.target === ref.current) onClose();
-      }}
-      aria-labelledby="modal-title"
+      // Toque fora da janela NÃO fecha: evita perder um formulário meio
+      // preenchido por um toque acidental (fechar: Esc, × ou Cancelar).
+      aria-labelledby={titleId}
     >
       {open && (
         <div className={styles.inner}>
           <header className={styles.head}>
             <div>
               {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-              <h2 id="modal-title" className={styles.title}>
+              <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>
             </div>
