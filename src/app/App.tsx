@@ -10,6 +10,7 @@ import { MindPage } from '../modules/mind/MindPage';
 import { JournalPage } from '../modules/journal/JournalPage';
 import { MemoriesPage } from '../modules/memories/MemoriesPage';
 import { SpiritualityPage } from '../modules/spirituality/SpiritualityPage';
+import { StudiesPage } from '../modules/studies/StudiesPage';
 import { ModuleUpcoming } from '../modules/shared/ModuleUpcoming';
 import { SettingsPage } from '../modules/settings/SettingsPage';
 import { StyleGuidePage } from '../modules/settings/StyleGuidePage';
@@ -39,7 +40,8 @@ export function App() {
             <Route path="/diario" element={<JournalPage />} />
             <Route path="/memorias" element={<MemoriesPage />} />
             <Route path="/espiritualidade" element={<SpiritualityPage />} />
-            {SECTIONS.filter((s) => !['overview', 'finance', 'health', 'mind', 'journal', 'memories', 'spirituality'].includes(s.id)).map((s) => (
+            <Route path="/estudos" element={<StudiesPage />} />
+            {SECTIONS.filter((s) => !['overview', 'finance', 'health', 'mind', 'journal', 'memories', 'spirituality', 'studies'].includes(s.id)).map((s) => (
               <Route key={s.id} path={s.path} element={<ModuleUpcoming id={s.id} />} />
             ))}
             <Route path="/configuracoes" element={<SettingsPage />} />

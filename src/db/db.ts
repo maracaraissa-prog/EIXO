@@ -17,6 +17,7 @@ import type { Achievement, Commitment, LifeGoal, MonthPlan, Reflection, Season }
 import type { JournalPost } from '../modules/journal/types';
 import type { Album } from '../modules/memories/types';
 import type { Gratitude, Intention, Novena, Practice, Prayer, ReligiousDate, SpiritualEntry } from '../modules/spirituality/types';
+import type { Assessment, Course, Material, Review, StudyNote, StudySession, Subject } from '../modules/studies/types';
 
 /**
  * Banco de dados local do EIXO (IndexedDB, via Dexie).
@@ -69,6 +70,14 @@ export class EixoDB extends Dexie {
   gratitude!: EntityTable<Gratitude, 'id'>;
   spiritualJournal!: EntityTable<SpiritualEntry, 'id'>;
   religiousDates!: EntityTable<ReligiousDate, 'id'>;
+
+  courses!: EntityTable<Course, 'id'>;
+  subjects!: EntityTable<Subject, 'id'>;
+  studySessions!: EntityTable<StudySession, 'id'>;
+  assessments!: EntityTable<Assessment, 'id'>;
+  reviews!: EntityTable<Review, 'id'>;
+  studyNotes!: EntityTable<StudyNote, 'id'>;
+  materials!: EntityTable<Material, 'id'>;
 
   constructor(name = 'eixo') {
     super(name);
@@ -128,11 +137,22 @@ export class EixoDB extends Dexie {
       spiritualJournal: 'id, date',
       religiousDates: 'id, date',
     });
+
+    // Versão 7 — Estudos
+    this.version(7).stores({
+      courses: 'id, status',
+      subjects: 'id, courseId, term, status',
+      studySessions: 'id, date, subjectId',
+      assessments: 'id, date, subjectId, status',
+      reviews: 'id, dueDate, subjectId',
+      studyNotes: 'id, subjectId, updatedAt',
+      materials: 'id, subjectId',
+    });
   }
 }
 
 /** Versão atual da estrutura do banco. Sempre igual à última `this.version(N)` acima. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 /**
  * Tabelas que guardam arquivos (Blob). Todo arquivo do EIXO vive aqui —
@@ -177,6 +197,13 @@ export const TABLE_LABELS: Record<string, string> = {
   gratitude: 'Espiritualidade · agradecimentos',
   spiritualJournal: 'Espiritualidade · diário espiritual',
   religiousDates: 'Espiritualidade · datas religiosas',
+  courses: 'Estudos · cursos',
+  subjects: 'Estudos · disciplinas',
+  studySessions: 'Estudos · sessões de estudo',
+  assessments: 'Estudos · provas e trabalhos',
+  reviews: 'Estudos · revisões',
+  studyNotes: 'Estudos · anotações',
+  materials: 'Estudos · materiais',
 };
 
 export const tableLabel = (name: string): string => TABLE_LABELS[name] ?? name;
