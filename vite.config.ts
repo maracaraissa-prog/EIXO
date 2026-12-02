@@ -50,5 +50,14 @@ export default defineConfig({
     }),
   ],
   server: { port: 5173, strictPort: true },
-  preview: { port: 4173, strictPort: true },
+  // A versão de produção local usa a mesma política de segurança da Vercel
+  // (vercel.json): o app não pode carregar nada de servidores externos.
+  preview: {
+    port: 4173,
+    strictPort: true,
+    headers: {
+      'Content-Security-Policy':
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    },
+  },
 });
